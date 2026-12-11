@@ -20,6 +20,7 @@ class Solution:
             currTime += pTime
 
             if len(heap) == 0 and idx < len(a):
+                # Moving ahead in time
                 currTime = max(a[idx][0], currTime)
 
             # In this while loop, we are inserting the array's elements "conditionally".
