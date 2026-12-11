@@ -1,17 +1,16 @@
 class Solution:
     def eraseOverlapIntervals(self, a: list[list[int]]) -> int:
-        a.sort()
-        currStart, currEnd = a[0]
         res = 0
+        a.sort()
+        curr = a[0]
 
         for i in range(1, len(a)):
-            tempStart, tempEnd = a[i]
-
-            if tempStart >= currEnd:
-                currStart, currEnd = tempStart, tempEnd
+            temp = a[i]
+            if temp[0] >= curr[1]:
+                curr = temp
             else:
                 res += 1
-                if tempEnd <= currEnd:
-                    currStart, currEnd = tempStart, tempEnd
+                if temp[1] < curr[1]:
+                    curr = temp
 
         return res
