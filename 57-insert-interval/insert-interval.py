@@ -1,25 +1,21 @@
 class Solution:
-    def insert(self, intervals: list[list[int]], newInterval: list[int]) -> list[list[int]]:
-        intervals.sort()
-        currInterval = newInterval.copy()
+    def insert(self, a: list[list[int]], newInterval: list[int]) -> list[list[int]]:
         res = []
-        
-        for i in range(len(intervals)):
-            tempInterval = intervals[i]
 
-            if len(currInterval) > 0:
-                if (tempInterval[0] <= currInterval[0] <= tempInterval[1]) or (tempInterval[0] <= currInterval[1] <= tempInterval[1]) or ((currInterval[0] < tempInterval[0]) and (currInterval[1] > tempInterval[1])):
-                    currInterval = [min(tempInterval[0], currInterval[0]), max(tempInterval[1], currInterval[1])]
-                elif currInterval[1] < tempInterval[0]:
-                    res.append(currInterval)
-                    res.append(tempInterval)
-                    currInterval = []
-                else:
-                    res.append(tempInterval)
+        def isOverlap(currInterval, targetInterval):
+            return (targetInterval[0] <= currInterval[0] <= targetInterval[1]) or (targetInterval[0] <= currInterval[1] <= targetInterval[1]) or ((currInterval[0] < targetInterval[0]) and (currInterval[1] > targetInterval[1]))
+
+        curr = newInterval
+        for i in range(len(a)):
+            if isOverlap(curr, a[i]):
+                curr = [min(curr[0], a[i][0]), max(curr[1], a[i][1])]
             else:
-                res.append(tempInterval)
+                if curr[1] < a[i][0]:
+                    res.append(curr)
+                    curr = a[i]
+                else:
+                    res.append(a[i])
 
-        if currInterval:
-            res.append(currInterval)
+        res.append(curr)
 
         return res
