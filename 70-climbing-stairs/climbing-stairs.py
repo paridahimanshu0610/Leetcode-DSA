@@ -1,12 +1,17 @@
 class Solution:
+    def numWays(self, n, dp):
+        if n <= 1:
+            dp[n] = 1
+            return 1
+
+        if dp[n] is not None:
+            return dp[n]
+
+        dp[n] = self.numWays(n-1, dp) + self.numWays(n-2, dp)
+
+        return dp[n]
+
     def climbStairs(self, n: int) -> int:
-        p1, p2 = 1, 0
-
-        i = 1
-
-        while i <= n:
-            temp = p1 + p2
-            p1, p2 = temp, p1
-            i += 1
-
-        return p1   
+        dp = [None]*(n+1)
+        
+        return self.numWays(n, dp)
