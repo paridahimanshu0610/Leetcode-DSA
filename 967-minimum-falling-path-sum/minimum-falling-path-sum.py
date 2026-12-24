@@ -18,10 +18,17 @@ class Solution:
 
     def minFallingPathSum(self, a: list[list[int]]) -> int:
         m, n = len(a), len(a[0])
-        dp = [[None]*n for _ in range(m)]
+        dp = a[0].copy()
 
-        minSum = float("inf")
-        for j in range(n):
-            minSum = min(minSum, self.soFar(m-1, j, a, dp))
+        for i in range(1, m):
+            temp = [None]*n
+            for j in range(n):
+                minSum = float("inf")
+                for jj in range(j-1, j+2, 1):
+                    if jj < 0 or jj >= n:
+                        continue
+                    minSum = min(minSum, a[i][j] + dp[jj])                    
+                temp[j] = minSum
+            dp = temp
 
-        return minSum 
+        return min(dp) 
