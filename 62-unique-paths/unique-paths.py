@@ -1,21 +1,17 @@
 class Solution:
-    def walk(self, m, n, i, j, dp):
-        if i == 0 or j== 0:
-            dp[i][j] = 1
+    def totalPaths(self, ii, jj, dp):
+        if ii == 0 or jj == 0:
+            dp[ii][jj] = 1
             return 1
-        
-        if dp[i][j] != -1:
-            return dp[i][j]
 
-        dp[i][j] = self.walk(m, n, i-1, j, dp) + self.walk(m, n, i, j-1, dp)
+        if dp[ii][jj] is not None:
+            return dp[ii][jj]
         
-        return dp[i][j] 
+        dp[ii][jj] = self.totalPaths(ii-1, jj, dp) + self.totalPaths(ii, jj-1, dp)
+
+        return dp[ii][jj]
 
     def uniquePaths(self, m: int, n: int) -> int:
-        dp = [1]*n
+        dp = [[None]*n for _ in range(m)]
 
-        for i in range(1, m):
-            for j in range(n):
-                dp[j] = dp[j] + dp[j-1]  if j-1 >= 0 else dp[j]
-
-        return dp[-1]
+        return self.totalPaths(m-1, n-1, dp)
