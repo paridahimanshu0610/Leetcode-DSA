@@ -6,22 +6,24 @@ from collections import deque
 #         self.left = left
 #         self.right = right
 class Solution:
-    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
+    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
         if root is None:
             return []
 
-        temp = deque()
-        temp.appendleft((1, root))
+        q = deque()
+        q.append(root)
         res = []
 
-        while len(temp)!=0:
-            level, node = temp.pop()
-            if node.left: temp.appendleft((level+1, node.left))
-            if node.right: temp.appendleft((level+1, node.right))
-
-            if len(res) <  level:
-                res.append([node.val])
-            else:
-                res[level-1].append(node.val)
-
+        while len(q)!=0:
+            m = len(q)
+            temp = []
+            for i in range(m):
+                curr = q.popleft()
+                temp.append(curr.val)
+                if curr.left:
+                    q.append(curr.left)
+                if curr.right:
+                    q.append(curr.right)
+            res.append(temp)
+            
         return res
