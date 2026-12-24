@@ -21,6 +21,18 @@ class Solution:
         
     def uniquePathsWithObstacles(self, a: list[list[int]]) -> int:
         m, n = len(a), len(a[0])
-        dp = [[None]*n for _ in range(m)]
+        dp = [0]*n
+        for jj in range(n):
+            if a[0][jj] == 0:
+                dp[jj] = 1
+            else:
+                break
+        
+        for ii in range(1, m):
+            temp = [0]*n
+            temp[0] = 0 if a[ii][0] == 1 else dp[0]
+            for jj in range(1, n):
+                temp[jj] = (temp[jj-1] + dp[jj]) if a[ii][jj] == 0 else 0
+            dp = temp
 
-        return self.soFar(m-1, n-1, a, dp)
+        return dp[n-1]
