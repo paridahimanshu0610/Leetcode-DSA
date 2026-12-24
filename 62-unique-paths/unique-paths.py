@@ -12,6 +12,12 @@ class Solution:
         return dp[ii][jj]
 
     def uniquePaths(self, m: int, n: int) -> int:
-        dp = [[None]*n for _ in range(m)]
+        dp = [1]*n
 
-        return self.totalPaths(m-1, n-1, dp)
+        for ii in range(1, m):
+            temp = [1]*n
+            for jj in range(1, n):
+                temp[jj] = dp[jj] + temp[jj-1]
+            dp = temp
+
+        return dp[n-1]
