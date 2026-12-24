@@ -1,36 +1,27 @@
 class Solution:
-    def soFar(self, a, r, c, dp):
-        if r < 0 or c < 0 or c >= len(a[0]):
-            return float('inf') 
-        
-        if r == 0:
-            dp[r][c] = a[r][c]
-            return dp[r][c]
+    def soFar(self, i, j, a, dp):
+        if dp[i][j] is not None:
+            return dp[i][j]
 
-        if dp[r][c] is not None:
-            return dp[r][c]
+        if i == 0:
+            dp[i][j] = a[i][j]
+            return a[i][j]
 
-        mini = float('inf')
-        for j in range(c-1, c+2):
-            mini = min(mini, self.soFar(a, r-1, j, dp))
+        minSum = float("inf")
+        for jj in range(j-1, j+2, 1):
+            if jj < 0 or jj >= len(a[0]):
+                continue
+            minSum = min(minSum, a[i][j] + self.soFar(i-1, jj, a, dp))
+        dp[i][j] = minSum
 
-        mini = a[r][c] + mini
-        dp[r][c] = mini
+        return minSum
 
-        return mini
-        
-
-    def minFallingPathSum(self, a: List[List[int]]) -> int:
+    def minFallingPathSum(self, a: list[list[int]]) -> int:
         m, n = len(a), len(a[0])
-        dp = [a[0][i] for i in range(n)]
+        dp = [[None]*n for _ in range(m)]
 
-        for i in range(1, m):
-            temp = [None]*n
-            for j in range(n):
-                topLeft = dp[j-1] if j-1 >= 0 else float('inf')
-                topRight = dp[j+1] if j+1 < n else float('inf')
-                top = dp[j]
-                temp[j] = a[i][j] + min(topLeft, top, topRight)
-            dp = temp
+        minSum = float("inf")
+        for j in range(n):
+            minSum = min(minSum, self.soFar(m-1, j, a, dp))
 
-        return min(dp)
+        return minSum 
