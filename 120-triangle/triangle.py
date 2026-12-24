@@ -1,25 +1,30 @@
 class Solution:
-    def minTotalFromCurrPt(self, a, ii, jj, dp):
-        if (ii==len(a)-1) and (0<=jj<len(a[-1])):
-            dp[ii][jj] = a[ii][jj]
-            return dp[ii][jj]
-        
-        if (ii>=len(a)) or (jj>=len(a[ii])):
-            return float('inf')
-        
-        if dp[ii][jj]!=-1:
-            return dp[ii][jj]
-        
-        dp[ii][jj] = a[ii][jj] + min(self.minTotalFromCurrPt(a, ii+1, jj, dp), self.minTotalFromCurrPt(a, ii+1, jj+1, dp))
+    def soFar(self, i, j, a):
+        if i == 0:
+            return a[i][j]
 
-        return dp[ii][jj]
-    
-    def minimumTotal(self, a: List[List[int]]) -> int:
-        dp = []
-        dp = [item for item in a[-1]]
-        
-        for i in range(len(a)-2, -1, -1):
-            for j in range(len(a[i])):
-                dp[j] = a[i][j] + min(dp[j], dp[j+1])
-        
-        return dp[0]
+        minSum = float("inf")
+        for jj in range(j-1, j+1):
+            if jj < 0 or jj >= len(a[i-1]):
+                continue
+            minSum = min(minSum, a[i][j]+self.soFar(i-1, jj, a))
+
+        return minSum
+
+    def minimumTotal(self, a: list[list[int]]) -> int:
+        m = len(a)
+        dp = a[0].copy()
+
+        for i in range(1, m):
+            n = len(a[i])
+            temp = [None]*n
+            for j in range(n):
+                minSum = float("inf")
+                for jj in range(j-1, j+1):
+                    if jj < 0 or jj >= len(a[i-1]):
+                        continue
+                    minSum = min(minSum, a[i][j] + dp[jj])
+                temp[j] = minSum
+            dp = temp
+
+        return min(dp)
