@@ -16,5 +16,13 @@ class Solution:
 
     def rob(self, a: list[int]) -> int:
         n = len(a)
-        dp = [None]*n
-        return self.currLooted(n-1, a, dp)
+        if n == 1:
+            return a[0]
+
+        prev1 = a[0]
+        prev2 = max(a[1], a[0])
+
+        for idx in range(2, n):
+            prev1, prev2 = prev2, max(prev2, a[idx] + prev1)
+
+        return prev2
