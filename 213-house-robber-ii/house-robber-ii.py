@@ -1,18 +1,20 @@
 class Solution:
-    def rob(self, a: List[int]) -> int:
-        if len(a) == 1:
+    def robStraight(self, a: list[int]) -> int:
+        n = len(a)
+        if n == 1:
             return a[0]
-        elif len(a) == 2:
-            return max(a)
 
-        prev1, prev2 = a[0], 0
-        for i in range(1, len(a)-1):
-            prev1, prev2 = max(a[i]+prev2, prev1), prev1
-        res = max(prev1, prev2)
+        prev1 = a[0]
+        prev2 = max(a[1], a[0])
 
-        prev1, prev2 = a[1], 0
-        for i in range(2, len(a)):
-            prev1, prev2 = max(a[i]+prev2, prev1), prev1
-        res = max(prev1, prev2, res)
+        for idx in range(2, n):
+            prev1, prev2 = prev2, max(prev2, a[idx] + prev1)
 
-        return res
+        return prev2
+
+    def rob(self, nums: list[int]) -> int:
+        if len(nums) == 1:
+            return nums[0]
+
+        return max(self.robStraight(nums[:-1]), self.robStraight(nums[1:]))
+        
