@@ -18,15 +18,22 @@ class Solution:
 
     def countSquares(self, a: list[list[int]]) -> int:
         m, n = len(a), len(a[0])
-        dp = [[None]*n for _ in range(m)]
+        dp = a[0].copy()
+        total = sum(dp)
 
-        total = 0
-        for i in range(m-1, -1, -1):
-            for j in range(n-1, -1, -1):
-                if dp[i][j] is not None:
-                    total += dp[i][j]
-                    continue
+        for i in range(1, m):
+            temp = [None]*n
+            temp[0] = 1 if a[i][0] == 1 else 0
+            total += temp[0] 
+            for j in range(1, n):
+                if a[i][j] == 0:
+                    temp[j] = 0
+                elif a[i-1][j] == 0 or a[i][j-1] == 0 or a[i-1][j-1] == 0:
+                    temp[j] = 1
                 else:
-                    total += self.soFar(i, j, a, dp)
+                    temp[j] = 1 + min(dp[j], temp[j-1], dp[j-1])
+                total += temp[j]
 
+            dp = temp
+            
         return total
