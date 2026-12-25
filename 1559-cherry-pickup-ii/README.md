@@ -11,7 +11,7 @@
 
 <ul>
 	<li>From a cell <code>(i, j)</code>, robots can move to cell <code>(i + 1, j - 1)</code>, <code>(i + 1, j)</code>, or <code>(i + 1, j + 1)</code>.</li>
-	<li>When any robot passes through a cell, It picks up all cherries, and the cell becomes an empty cell.</li>
+	<li>When any robot passes through a cell, it picks up all cherries, and the cell becomes an empty cell.</li>
 	<li>When both robots stay in the same cell, only one takes the cherries.</li>
 	<li>Both robots cannot move outside of the grid at any moment.</li>
 	<li>Both robots should reach the bottom row in <code>grid</code>.</li>
