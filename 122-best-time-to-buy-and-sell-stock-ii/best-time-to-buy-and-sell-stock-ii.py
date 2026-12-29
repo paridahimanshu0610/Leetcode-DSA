@@ -1,11 +1,13 @@
 class Solution:
-    def maxProfit(self, a: List[int]) -> int:
-        curr, res = a[0], 0
+    def maxProfit(self, a: list[int]) -> int:
+        curr = a[0]
+        total = 0
+        n = len(a)
 
-        for i in range(1, len(a)):
-            if a[i] >= curr:
-                res += (a[i]-curr)
-
+        for i in range(1, n):
+            if a[i] > curr:
+                total += (a[i]-curr)
+                
             curr = a[i]
 
-        return res
+        return total
