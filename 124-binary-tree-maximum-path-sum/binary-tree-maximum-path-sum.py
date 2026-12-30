@@ -5,29 +5,25 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def maxPathSum(self, root: Optional[TreeNode]) -> int:
-        if root is None:
-            return 0
+    def maxPathSum(self, root: TreeNode | None) -> int:
+        self.res = -float("inf")
 
-        res = -float('inf')
-
-        def dfs(node):
+        def maxDepthSum(node):
             if node is None:
                 return 0
 
-            left = dfs(node.left)
-            right = dfs(node.right)
+            leftSum = maxDepthSum(node.left)
+            rightSum = maxDepthSum(node.right)
 
-            nonlocal res
-            left = left if left > 0 else 0
-            right = right if right > 0 else 0
-            
-            res = max(res, node.val + left + right)
+            total = node.val
+            if leftSum > 0:
+                total += leftSum
+            if rightSum > 0:
+                total += rightSum
 
-            return node.val + max(left, right)
+            self.res = max(self.res, total)
 
-        dfs(root)
+            return node.val + max(leftSum, rightSum, 0)
 
-        return res  
-
-        
+        maxDepthSum(root)
+        return self.res
