@@ -1,4 +1,5 @@
 from collections import deque
+
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
@@ -6,28 +7,39 @@ from collections import deque
 #         self.left = left
 #         self.right = right
 class Solution:
-    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
-        dq = deque()
+    def isSameTree(self, p: TreeNode | None, q: TreeNode | None) -> bool:
+        def isSame(node1: TreeNode | None, node2: TreeNode | None):
+            val1 = node1.val if node1 is not None else None
+            val2 = node2.val if node2 is not None else None
 
-        if (not p and q) or (p and not q):
-            return False
-        
-        if not p and not q:
-            return True
+            return val1 == val2
 
-        dq.appendleft((p, q))
+        if isSame(p, q):
+            q1, q2 = deque(), deque()
+            if p is not None:
+                q1.append(p)
+                q2.append(q)
+        else:
+            return False 
 
-        while len(dq)!=0:
-            t1, t2 = dq.pop()
-            if t1.val != t2.val:
-                return False
+        while len(q1) > 0:
+            m = len(q1)
 
-            if (t1.left and not t2.left) or (not t1.left and t2.left) or (t1.right and not t2.right) or (not t1.right and t2.right):
-                return False            
-            if t1.left and t2.left:
-                dq.appendleft((t1.left, t2.left))
-            if t1.right and t2.right:
-                dq.appendleft((t1.right, t2.right))
+            for i in range(m):
+                node1, node2 = q1.popleft(), q2.popleft()
+                
+                if isSame(node1.left, node2.left):
+                    if node1.left is not None:
+                        q1.append(node1.left)
+                        q2.append(node2.left)
+                else:
+                    return False
+
+                if isSame(node1.right, node2.right):
+                    if node1.right is not None:
+                        q1.append(node1.right)
+                        q2.append(node2.right)
+                else:
+                    return False                    
 
         return True
-
