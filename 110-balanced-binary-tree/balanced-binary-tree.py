@@ -5,17 +5,18 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def depth(self, node, height):
-        if node is None:
-            return 0
-        height[node] = 1 + max(self.depth(node.left, height), self.depth(node.right, height))
-        return height[node]
-
     def isBalanced(self, root: TreeNode | None) -> bool:
-        if root is None:
-            return True
-
         height = {None:0}
-        self.depth(root, height)
+        def depth(node):
+            if node is None:
+                return 0
+            height[node] = 1 + max(depth(node.left), depth(node.right))
+            return height[node]
+        depth(root)
 
-        return (abs(height[root.left]-height[root.right]) <= 1) and self.isBalanced(root.left) and self.isBalanced(root.right)
+        def check(node):
+            if node is None:
+                return True
+            return (abs(height[node.left]-height[node.right]) <= 1) and check(node.left) and check(node.right)
+
+        return check(root)
