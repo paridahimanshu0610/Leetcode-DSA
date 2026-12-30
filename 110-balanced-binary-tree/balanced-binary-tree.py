@@ -5,20 +5,17 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def dfs(self, root):
-        if root is None:
+    def depth(self, node, height):
+        if node is None:
             return 0
+        height[node] = 1 + max(self.depth(node.left, height), self.depth(node.right, height))
+        return height[node]
 
-        left = self.dfs(root.left)
-        if left == -1: return -1
-        
-        right = self.dfs(root.right)
-        if right == -1: return -1
+    def isBalanced(self, root: TreeNode | None) -> bool:
+        if root is None:
+            return True
 
-        if abs(left-right)>1:
-            return -1
+        height = {None:0}
+        self.depth(root, height)
 
-        return 1 + max(left, right)
-
-    def isBalanced(self, root: Optional[TreeNode]) -> bool:
-        return self.dfs(root) != -1
+        return (abs(height[root.left]-height[root.right]) <= 1) and self.isBalanced(root.left) and self.isBalanced(root.right)
