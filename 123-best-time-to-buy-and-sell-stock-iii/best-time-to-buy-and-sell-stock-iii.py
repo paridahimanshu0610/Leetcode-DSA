@@ -1,37 +1,25 @@
 class Solution:
-    def fromHere(self, a, idx, cap, canBuy, dp):
-        if idx == len(a):
-            return 0
-        if cap == -1:
+    def fromThisPoint(self, a, idx, canBuy, transLeft, dp):
+        if idx >= len(a):
             return 0
 
-        if dp[idx][cap][canBuy] is not None:
-            return dp[idx][cap][canBuy]
+        if dp[idx][canBuy][transLeft] is not None:
+            return dp[idx][canBuy][transLeft]
 
-        if canBuy==1:
-            res = max(-a[idx]+self.fromHere(a, idx+1, cap, 0, dp), self.fromHere(a, idx+1, cap, 1, dp))
+        if transLeft == 0:
+            dp[idx][canBuy][transLeft] = 0
+            return 0
+
+        if canBuy:
+            maxProfit = max(-a[idx] + self.fromThisPoint(a, idx+1, 0, transLeft, dp), self.fromThisPoint(a, idx+1, 1, transLeft, dp))
         else:
-            res = max(a[idx]+self.fromHere(a, idx+1, cap-1, 1, dp), self.fromHere(a, idx+1, cap, 0, dp))
+            maxProfit = max(a[idx] + self.fromThisPoint(a, idx+1, 1, transLeft-1, dp), self.fromThisPoint(a, idx+1, 0, transLeft, dp))
+
+        dp[idx][canBuy][transLeft] = maxProfit
         
-        dp[idx][cap][canBuy] = res
+        return maxProfit        
 
-        return res
+    def maxProfit(self, a: list[int]) -> int:
+        dp = [[[None]*3 for _ in range(2)] for _ in range(len(a))]
 
-    def maxProfit(self, a: List[int]) -> int:
-        n = len(a)
-        dp = [[0]*2 for _ in range(2)]
-
-        for idx in range(n-1, -1, -1):
-            temp = [[0]*2 for _ in range(2)] 
-            for cap in range(2):
-                for canBuy in {0, 1}:
-                    if canBuy==1:
-                        res = max(-a[idx]+dp[cap][0], dp[cap][1])
-                    else:
-                        temp1 = dp[cap-1][1] if (cap-1>=0) else 0 
-                        res = max(a[idx]+temp1, dp[cap][0])
-                    temp[cap][canBuy] = res
-
-            dp = temp                    
-        
-        return dp[1][1]
+        return self.fromThisPoint(a, 0, 1, 2, dp)
