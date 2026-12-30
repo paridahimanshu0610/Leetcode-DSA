@@ -15,6 +15,12 @@ class Solution:
         return profit
 
     def maxProfit(self, a: list[int]) -> int:
-        dp = [[None, None] for _ in range(len(a))]
+        n = len(a)
+        dp = [[None, None] for _ in range(n+1)]
+        dp[n] = [0, 0]
 
-        return self.fromThisPoint(0, 1, a, dp)
+        for idx in range(n-1, -1, -1):
+            dp[idx][1] = max(-a[idx] + dp[idx+1][0], dp[idx+1][1])
+            dp[idx][0] = max(a[idx] + dp[idx+1][1], dp[idx+1][0])
+
+        return dp[0][1]
