@@ -5,18 +5,18 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def dfs(self, root, res):
-        if root is None:
-            return (0, res)
-
-        left, res = self.dfs(root.left, res)
-        right, res = self.dfs(root.right, res)
-
-        depth = 1 + max(left, right)
-
-        return (depth, max(res, left+right))
-
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        _, diameter = self.dfs(root, -1)
+        self.res = 0
 
-        return diameter
+        def depth(node):
+            if node is None:
+                return 0
+
+            left = depth(node.left)
+            right = depth(node.right)
+
+            self.res = max(self.res, left + right)
+            return 1 + max(left, right)
+
+        depth(root)
+        return self.res
